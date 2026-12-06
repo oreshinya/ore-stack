@@ -1,10 +1,17 @@
-ARG NODE_VERSION=24.22.2
+ARG NODE_VERSION=26.13.1
+ARG PNPM_VERSION=12.24.0
+
+# ---
+
+FROM ghcr.io/pnpm/pnpm:${PNPM_VERSION} AS pnpm
 
 # ---
 
 FROM node:${NODE_VERSION}-slim AS base
 
-RUN corepack enable \
+COPY --from=pnpm /opt/pnpm /opt/pnpm
+
+RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done \
   && useradd appuser -u 10001 -U -m -s /bin/bash \
   && apt-get update && apt-get install -y \
     tini \
