@@ -38,7 +38,7 @@ test/             # Test setup
 
 - `~/`: the app directory (`import { db } from "~/adapters/db/client";`)
 - `~env`: environment variables (`import { NODE_ENV } from "~env";`)
-- Same directory: relative path `./`
+- Same directory or below: relative path `./` (never go up with `../`)
 
 ## Naming Conventions
 

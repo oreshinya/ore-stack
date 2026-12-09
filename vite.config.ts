@@ -2,6 +2,7 @@
 import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 import environment from "vite-plugin-environment";
+import { configDefaults } from "vitest/config";
 import { ASSET_HOST } from "./env/index.ts";
 
 export default defineConfig({
@@ -12,7 +13,7 @@ export default defineConfig({
   environments: {
     ssr: {
       build: {
-        rollupOptions: {
+        rolldownOptions: {
           input: "./server/app.ts",
         },
       },
@@ -25,6 +26,7 @@ export default defineConfig({
     }),
   ],
   test: {
+    exclude: [...configDefaults.exclude, ".claude/worktrees/**"],
     mockReset: true,
     reporters: ["dot"],
     setupFiles: ["./test/setup.ts"],

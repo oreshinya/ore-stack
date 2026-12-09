@@ -3,11 +3,12 @@ import closeWithGrace from "close-with-grace";
 
 import { connection, QUEUE_NAME } from "~/adapters/mq/meta";
 import { registry } from "~/jobs";
-import { MQ_CONCURRENCY } from "~env";
+import { MQ_CONCURRENCY, MQ_PREFIX } from "~env";
 import { createProcessor } from "./processor";
 
 const worker = new Worker(QUEUE_NAME, createProcessor(registry), {
   connection,
+  prefix: MQ_PREFIX,
   concurrency: MQ_CONCURRENCY,
 });
 

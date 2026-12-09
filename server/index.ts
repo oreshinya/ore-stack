@@ -10,7 +10,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 
 import { queue } from "~/adapters/mq/queue";
-import { BIND_ADDRESS, HOST, NODE_ENV, PORT } from "~env";
+import { BIND_ADDRESS, HMR_PORT, HOST, NODE_ENV, PORT } from "~env";
 
 const MQ_BOARD_PATH = "/admin/mq";
 
@@ -20,7 +20,7 @@ const viteDevServer = isProduction
   ? undefined
   : await import("vite").then((vite) =>
       vite.createServer({
-        server: { middlewareMode: true },
+        server: { middlewareMode: true, ws: { port: HMR_PORT } },
       }),
     );
 
