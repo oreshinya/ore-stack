@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!migrations"]
+    "includes": ["**", "!migrations", "!.claude/worktrees"]
   },
   "vcs": {
     "enabled": true,
